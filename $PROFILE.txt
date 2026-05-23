@@ -1,0 +1,7 @@
+# Fix Claude Code /ide detection in VS Code integrated terminal
+function claude {
+    $env:VSCODE_PID = ""
+    $env:VSCODE_CWD = ""
+    $env:TERM_PROGRAM = ""
+    & (Get-Command claude.cmd -CommandType Application).Source @args
+}
